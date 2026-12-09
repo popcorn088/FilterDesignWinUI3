@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LSMFilterWinUI3.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:LSMFilterWinUI3.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:nud="using:UserControls.NumericUpDown"
+    xmlns:vm="using:LSMFilterWinUI3.ViewModels"
+    xmlns:converters="using:UserControls.Converters"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <converters:DecimalConverter x:Key="DecimalConverter" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25*"/>
+                <RowDefinition Height="25*"/>
+                <RowDefinition Height="25*"/>
+                <RowDefinition Height="25*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100*"/>
+                <ColumnDefinition Width="100*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="通過域端周波数" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Fp, Mode=TwoWay}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="阻止域端周波数" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Fs, Mode=TwoWay}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="遅延" VerticalAlignment="Center"/>
+            <nud:NumericUpDown Grid.Row="2" Grid.Column="1" Value="{x:Bind viewModel.Delay, Mode=TwoWay}" Minimum="{Binding Mininum}" Maximum="{Binding Maximum}"/>
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="フィルタ長" VerticalAlignment="Center"/>
+            <nud:NumericUpDown Grid.Row="3" Grid.Column="1" Value="{x:Bind viewModel.Length, Mode=TwoWay}" Minimum="{Binding Mininum}" Maximum="{Binding Maximum}"/>
+        </Grid>
+        <Button Grid.Row="1" Content="Send" Command="{Binding SendCommand}" HorizontalAlignment="Stretch"/>
+    </Grid>
+</Page>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "RemezFilterWinUI3 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "RemezFilterWinUI3 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
