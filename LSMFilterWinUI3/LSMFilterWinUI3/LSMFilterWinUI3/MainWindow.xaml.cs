@@ -27,6 +27,8 @@ namespace LSMFilterWinUI3
         {
             InitializeComponent();
 
+            AppWindow.SetIcon("Assets/AppIcon.ico");
+
             AppWindow.Resize(new Windows.Graphics.SizeInt32(300, 200));
             if (AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter presenter)
             {

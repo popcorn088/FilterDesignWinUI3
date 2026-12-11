@@ -20,15 +20,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="LSMFilter" Version="1.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.1.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\FilterDesign\LSMFilter\LSMFilter\LSMFilter.csproj" />
     <ProjectReference Include="..\..\..\..\UserControls\UserControls\UserControls.csproj" />
-    <ProjectReference Include="..\..\..\..\WavlabFilterWinUI3Lib\WavlabFilterWinUI3Lib\WavlabFilterWinUI3Lib.csproj" />
   </ItemGroup>
 
   <ItemGroup>

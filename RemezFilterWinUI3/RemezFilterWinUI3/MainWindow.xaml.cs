@@ -1,3 +1,4 @@
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -25,6 +26,10 @@ namespace RemezFilterWinUI3
             RootFrame.Navigate(typeof(MainPage));
 
             AppWindow.Resize(new Windows.Graphics.SizeInt32(320, 350));
+            if (AppWindow.Presenter is OverlappedPresenter presenter)
+            {
+                presenter.IsMaximizable = false;
+            }
         }
     }
 }
