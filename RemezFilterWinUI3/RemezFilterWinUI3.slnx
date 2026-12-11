@@ -4,14 +4,8 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="../../FilterDesign/RemezFilter/RemezFilter/RemezFilter/RemezFilter.csproj" />
   <Project Path="../../UserControls/UserControls/UserControls.csproj">
     <Platform Solution="*|x64" Project="x64" />
-  </Project>
-  <Project Path="../../WavlabFilterWinUI3Lib/WavlabFilterWinUI3Lib/WavlabFilterWinUI3Lib.csproj">
-    <Platform Solution="*|ARM64" Project="ARM64" />
-    <Platform Solution="*|x64" Project="x64" />
-    <Platform Solution="*|x86" Project="x86" />
   </Project>
   <Project Path="RemezFilterWinUI3/RemezFilterWinUI3.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
