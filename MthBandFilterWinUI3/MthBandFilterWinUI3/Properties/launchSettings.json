@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MthBandFilterWinUI3 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MthBandFilterWinUI3 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
