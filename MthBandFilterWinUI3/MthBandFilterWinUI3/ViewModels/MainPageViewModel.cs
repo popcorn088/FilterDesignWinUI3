@@ -1,7 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FilterDesign;
+using MthBandFilterWinUI3.Services;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using WavlabFilterWinUI3Lib;
 
 namespace MthBandFilterWinUI3.ViewModels
@@ -13,6 +15,7 @@ namespace MthBandFilterWinUI3.ViewModels
     /// </summary>
     public partial class MainPageViewModel : ObservableObject
     {
+        readonly IMessageDialogService messageDialogService;
         private decimal _numberOfSubbands = 4;
         public decimal NumberOfSubbands
         {
@@ -42,8 +45,9 @@ namespace MthBandFilterWinUI3.ViewModels
         }
 
         public AsyncRelayCommand SendCommand { get; }
-        public MainPageViewModel()
+        public MainPageViewModel(IMessageDialogService messageDialogService)
         {
+            this.messageDialogService = messageDialogService;
             SendCommand = new AsyncRelayCommand(SendCommandExecute);
         }
 
@@ -57,10 +61,17 @@ namespace MthBandFilterWinUI3.ViewModels
             var coefsData = new CoefsData
             {
                 NumCoefs = mthband.NumCoefs.ToArray(),
-                DenCoefs = new double[0],
-            };
+                DenCoefs = Array.Empty<double>(),
+            };            
 
-            await WavlabFilterClient.SendCoefsAsync(3000, 10, coefsData);
+            try
+            {
+                using var response = await WavlabFilterClient.SendCoefsAsync(3000, 10, coefsData);
+            }
+            catch (Exception ex)
+            {
+                await messageDialogService.ShowDialogAsync("Error", ex.Message, "OK");
+            }
         }
     }
 }
