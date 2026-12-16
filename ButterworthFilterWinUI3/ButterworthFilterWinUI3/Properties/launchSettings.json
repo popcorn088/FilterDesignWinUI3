@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ButterworthFilterWinUI3 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ButterworthFilterWinUI3 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
