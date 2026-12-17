@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ZeroHoldFilterWinUI3 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ZeroHoldFilterWinUI3 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
