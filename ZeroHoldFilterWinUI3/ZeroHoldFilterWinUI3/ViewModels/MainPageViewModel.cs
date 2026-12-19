@@ -20,11 +20,20 @@ namespace ZeroHoldFilterWinUI3.ViewModels
         }
         public static decimal Min => 2;
         public static decimal Max => 50;
+        public static decimal PortMin => 1;
+        public static decimal PortMax => 65535;
+        private decimal port = 3000;
+        public decimal Port
+        {
+            get => port;
+            set => SetProperty(ref port, value);
+        }
         public AsyncRelayCommand SendCommand { get; }
         public MainPageViewModel()
         {
             SendCommand = new AsyncRelayCommand(SendCommandExecute);
         }
+        
 
         private async Task SendCommandExecute()
         {
@@ -40,7 +49,14 @@ namespace ZeroHoldFilterWinUI3.ViewModels
                 coefsData.NumCoefs[i] = zeroHold.NumCoefs[i];
             }
 
-            await WavlabFilterClient.SendCoefsAsync(3000, 10, coefsData);
+            try
+            {
+                await WavlabFilterClient.SendCoefsAsync((int)Port, 10, coefsData);
+            }
+            catch (Exception ex)
+            {
+
+            }
         }
     }
 }
