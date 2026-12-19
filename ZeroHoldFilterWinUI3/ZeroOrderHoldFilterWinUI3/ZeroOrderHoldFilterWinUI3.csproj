@@ -3,7 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
-    <RootNamespace>ZeroHoldFilterWinUI3</RootNamespace>
+    <RootNamespace>ZeroOrderHoldFilterWinUI3</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon Condition="Exists('Assets\AppIcon.ico')">Assets\AppIcon.ico</ApplicationIcon>
     <Platforms>x86;x64;ARM64</Platforms>
@@ -55,7 +55,7 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
     <PackageReference Include="UserControls" Version="1.1.6" />
     <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.2.0" />
-    <PackageReference Include="ZeroHoldFilter" Version="1.0.0" />
+    <PackageReference Include="ZeroOrderHoldFilter" Version="1.0.0" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Views\" />

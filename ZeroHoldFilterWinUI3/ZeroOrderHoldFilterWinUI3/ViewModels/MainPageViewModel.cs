@@ -37,7 +37,7 @@ namespace ZeroHoldFilterWinUI3.ViewModels
 
         private async Task SendCommandExecute()
         {
-            var zeroHold = ZeroHold.Design((int)Division);
+            var zeroHold = ZeroOrderHold.Design((int)Division);
 
             var coefsData = new CoefsData
             {
