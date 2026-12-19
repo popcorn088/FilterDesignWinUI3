@@ -18,8 +18,8 @@
             <RowDefinition Height="30" />
             <RowDefinition Height="30" />
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="Division"/>
-        <nud:NumericUpDown Grid.Row="0" Grid.Column="1" Value="{Binding Division, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}"/>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Division" VerticalAlignment="Center"/>
+        <nud:NumericUpDown Grid.Row="0" Grid.Column="1" Value="{Binding Division, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}" StringFormat="0"/>
 
         <Button Grid.ColumnSpan="2" Grid.Row="1" Content="Send" Command="{Binding SendCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
     </Grid>

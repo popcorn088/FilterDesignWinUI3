@@ -18,7 +18,8 @@ namespace ZeroHoldFilterWinUI3.ViewModels
             get => division;
             set => SetProperty(ref division, value);
         }
-
+        public static decimal Min => 2;
+        public static decimal Max => 50;
         public AsyncRelayCommand SendCommand { get; }
         public MainPageViewModel()
         {
@@ -29,9 +30,11 @@ namespace ZeroHoldFilterWinUI3.ViewModels
         {
             var zeroHold = ZeroHold.Design((int)Division);
 
-            var coefsData = new CoefsData();
-            coefsData.NumCoefs = new double[zeroHold.NumCoefs.Count];
-            coefsData.DenCoefs = Array.Empty<double>();
+            var coefsData = new CoefsData
+            {
+                NumCoefs = new double[zeroHold.NumCoefs.Count],
+                DenCoefs = []
+            };
             for (int i = 0; i < zeroHold.NumCoefs.Count; i++)
             {
                 coefsData.NumCoefs[i] = zeroHold.NumCoefs[i];
