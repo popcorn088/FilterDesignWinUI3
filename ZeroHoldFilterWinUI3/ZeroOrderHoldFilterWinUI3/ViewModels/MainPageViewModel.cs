@@ -1,7 +1,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FilterDesign;
+using Microsoft.UI.Xaml.Controls;
+using System.Reflection;
 using WavlabFilterWinUI3Lib;
+using Windows.UI.Popups;
 
 namespace ZeroHoldFilterWinUI3.ViewModels
 {
@@ -23,6 +26,7 @@ namespace ZeroHoldFilterWinUI3.ViewModels
         public static decimal PortMin => 1;
         public static decimal PortMax => 65535;
         private decimal port = 3000;
+        public string Version { get; }
         public decimal Port
         {
             get => port;
@@ -31,6 +35,10 @@ namespace ZeroHoldFilterWinUI3.ViewModels
         public AsyncRelayCommand SendCommand { get; }
         public MainPageViewModel()
         {
+            Version = typeof(App).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                ?.InformationalVersion
+                .Split('+')[0]!;
             SendCommand = new AsyncRelayCommand(SendCommandExecute);
         }
         
@@ -55,7 +63,22 @@ namespace ZeroHoldFilterWinUI3.ViewModels
             }
             catch (Exception ex)
             {
-
+                var contentDialog = new ContentDialog
+                {
+                    XamlRoot = App.Window.Content?.XamlRoot,
+                    Content = new ScrollViewer
+                    {
+                        Width = 300,
+                        MaxHeight = 150,
+                        Content = new TextBlock
+                        {
+                            TextWrapping = Microsoft.UI.Xaml.TextWrapping.Wrap,
+                            Text = ex.Message
+                        },
+                    },
+                    CloseButtonText = "OK",
+                };
+                await contentDialog.ShowAsync();
             }
         }
     }

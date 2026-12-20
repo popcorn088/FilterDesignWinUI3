@@ -10,21 +10,28 @@
     mc:Ignorable="d">
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200" />
-            <ColumnDefinition Width="100" />
-        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="Division" VerticalAlignment="Center"/>
-        <nud:NumericUpDown Grid.Row="0" Grid.Column="1" Value="{Binding Division, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}" StringFormat="0"/>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Division" VerticalAlignment="Center"/>
+            <nud:NumericUpDown Grid.Row="0" Grid.Column="1" Value="{Binding Division, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}" StringFormat="0"/>
 
-        <Button Grid.ColumnSpan="2" Grid.Row="1" Content="Send" Command="{Binding SendCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            <Button Grid.ColumnSpan="2" Grid.Row="1" Content="Send" Command="{Binding SendCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="Port" VerticalAlignment="Center"/>
-        <nud:NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding Port, Mode=TwoWay}" Minimum="{Binding PortMin}" Maximum="{Binding PortMax}" StringFormat="0"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Port" VerticalAlignment="Center"/>
+            <nud:NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding Port, Mode=TwoWay}" Minimum="{Binding PortMin}" Maximum="{Binding PortMax}" StringFormat="0"/>
+        </Grid>
+        <TextBlock Grid.Row="1" Text="{Binding Version, Mode=OneWay}" HorizontalAlignment="Right"/>
     </Grid>
 </Page>

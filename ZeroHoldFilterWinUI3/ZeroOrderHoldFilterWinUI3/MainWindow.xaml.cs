@@ -25,7 +25,7 @@ namespace ZeroHoldFilterWinUI3
             // Navigate the root frame to the main page on startup.
             RootFrame.Navigate(typeof(MainPage));
 
-            AppWindow.Resize(new Windows.Graphics.SizeInt32(320, 120));
+            AppWindow.Resize(new Windows.Graphics.SizeInt32(350, 200));
             if (AppWindow.Presenter is OverlappedPresenter presenter)
             {
                 presenter.IsMaximizable = false;
