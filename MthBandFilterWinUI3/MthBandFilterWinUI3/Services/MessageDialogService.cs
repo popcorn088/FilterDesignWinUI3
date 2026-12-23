@@ -17,6 +17,7 @@ namespace MthBandFilterWinUI3.Services
         public async Task ShowDialogAsync(string title, string message, string closeButtonText)
         {
             ContentDialog.Title = title;
+            ContentDialog.XamlRoot = App.Window.Content.XamlRoot;
             ContentDialog.Content = message;
             ContentDialog.CloseButtonText = closeButtonText;
             await ContentDialog.ShowAsync();

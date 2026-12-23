@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
@@ -14,6 +14,7 @@
     <EnableMsixTooling>true</EnableMsixTooling>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	  <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -54,14 +55,12 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
-    <PackageReference Include="MthBandFilter" Version="1.0.1" />
-    <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.1.1" />
+    <PackageReference Include="MthBandFilter" Version="1.0.4" />
+    <PackageReference Include="UserControls" Version="1.1.6" />
+    <PackageReference Include="WavlabFilterWinUI3Lib" Version="1.2.0" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Views\" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\UserControls\UserControls\UserControls.csproj" />
   </ItemGroup>
 
   <!--

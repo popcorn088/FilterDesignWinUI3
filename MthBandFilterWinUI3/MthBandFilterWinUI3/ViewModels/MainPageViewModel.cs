@@ -4,6 +4,7 @@ using FilterDesign;
 using MthBandFilterWinUI3.Services;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
+using System.Reflection;
 using WavlabFilterWinUI3Lib;
 
 namespace MthBandFilterWinUI3.ViewModels
@@ -43,30 +44,51 @@ namespace MthBandFilterWinUI3.ViewModels
             get => _delay;
             set => SetProperty(ref _delay, value);
         }
+        public static decimal Max => 100;
+        public static decimal Min => 1;
+        public static decimal PortMin => 1;
+        public static decimal PortMax => 65535;
+        private decimal port = 3000;
+        public decimal Port
+        {
+            get => port;
+            set => SetProperty(ref port, value);
+        }
 
+        public string Version { get; }
         public AsyncRelayCommand SendCommand { get; }
         public MainPageViewModel(IMessageDialogService messageDialogService)
         {
+            Version = typeof(App).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                ?.InformationalVersion
+                .Split('+')[0]!;
             this.messageDialogService = messageDialogService;
             SendCommand = new AsyncRelayCommand(SendCommandExecute);
         }
 
-        public decimal Max => 100;
-        public decimal Min => 1;
-
         private async Task SendCommandExecute()
         {
-            var mthband = MthBand.Design((int)NumberOfSubbands, (int)Regularity, (int)Delay, IsLinearPhase);
+            MthBand mthBand;
+            try
+            {
+                mthBand = MthBand.Design((int)Regularity, (int)NumberOfSubbands, (int)Delay, IsLinearPhase);
+            }
+            catch (Exception ex)
+            {
+                await messageDialogService.ShowDialogAsync("Error", ex.Message, "OK");
+                return;
+            }
 
             var coefsData = new CoefsData
             {
-                NumCoefs = mthband.NumCoefs.ToArray(),
-                DenCoefs = Array.Empty<double>(),
+                NumCoefs = [.. mthBand.NumCoefs],
+                DenCoefs = [],
             };            
 
             try
             {
-                using var response = await WavlabFilterClient.SendCoefsAsync(3000, 10, coefsData);
+                using var response = await WavlabFilterClient.SendCoefsAsync((int)Port, 10, coefsData);
             }
             catch (Exception ex)
             {

@@ -52,6 +52,12 @@ namespace MthBandFilterWinUI3
             serviceCollection.AddSingleton<IMessageDialogService, MessageDialogService>();
             serviceCollection.AddTransient<MainPageViewModel>();
             Ioc.Default.ConfigureServices(serviceCollection.BuildServiceProvider());
+            UnhandledException += AppUnhandledException;
+        }
+
+        private void AppUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
+        {
+
         }
 
         /// <summary>
