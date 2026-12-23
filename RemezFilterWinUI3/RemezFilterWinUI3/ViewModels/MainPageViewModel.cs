@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Reflection;
 
 namespace RemezFilterWinUI3.ViewModels
 {
@@ -66,18 +67,41 @@ namespace RemezFilterWinUI3.ViewModels
             set => SetProperty(ref _remezMaxIteration, value);
         }
 
-        public AsyncRelayCommand SendCommand { get; private set; }
-        public MainPageViewModel()
-        {
-            SendCommand = new AsyncRelayCommand(SendCommandExecute);
-        }
-
         private string _resultMessage = string.Empty;
         public string ResultMessage
         {
             get => _resultMessage;
             set => SetProperty(ref _resultMessage, value);
         }
+
+        private string version = string.Empty;
+        public string Version
+        {
+            get => version;
+            set => SetProperty(ref version, value);
+        }
+
+        private decimal port = 3000;
+        public decimal Port
+        {
+            get => port;
+            set => SetProperty(ref port, value);
+        }
+
+        public static decimal PortMin => 1;
+        public static decimal PortMax => 65535;
+
+        public AsyncRelayCommand SendCommand { get; private set; }
+        public MainPageViewModel()
+        {
+            Version = typeof(App).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                ?.InformationalVersion
+                .Split('+')[0]!;
+            SendCommand = new AsyncRelayCommand(SendCommandExecute);
+        }
+
+
         private async Task SendCommandExecute()
         {
             var response = FilterDesign.Remez.Design(PassbandEdgeFrequency, StopbandEdgeFrequency, (int)Delay, (int)(2 * Delay + 1), BrentRelativeTolerance, BrentAbsoluteTolerance, RemezTolerance, (int)BrentMaxIteration, (int)RemezMaxIteration);
