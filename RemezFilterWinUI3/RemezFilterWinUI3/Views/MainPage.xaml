@@ -10,47 +10,61 @@
     mc:Ignorable="d">
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200" />
-            <ColumnDefinition Width="100" />
-        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
-            <RowDefinition Height="30" />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="Passband Edge Frequency"/>
-        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding PassbandEdgeFrequency, Mode=TwoWay}" />
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Passband Edge Frequency"/>
+            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding PassbandEdgeFrequency, Mode=TwoWay}" />
 
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="Stopband Edge Frequency"/>
-        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding StopbandEdgeFrequency, Mode=TwoWay}" />
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Stopband Edge Frequency"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding StopbandEdgeFrequency, Mode=TwoWay}" />
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="Delay"/>
-        <nud:NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding Delay, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Delay"/>
+            <nud:NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding Delay, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}" StringFormat="F0"/>
 
-        <TextBlock Grid.Row="3" Grid.Column="0" Text="Brent Relative Tolerance"/>
-        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding BrentRelativeTolerance, Mode=TwoWay}" />
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Brent Relative Tolerance"/>
+            <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding BrentRelativeTolerance, Mode=TwoWay}" />
 
-        <TextBlock Grid.Row="4" Grid.Column="0" Text="Brent Absolute Tolerance"/>
-        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding BrentAbsoluteTolerance, Mode=TwoWay}" />
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Brent Absolute Tolerance"/>
+            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding BrentAbsoluteTolerance, Mode=TwoWay}" />
 
-        <TextBlock Grid.Row="5" Grid.Column="0" Text="Brent Max Iteration"/>
-        <nud:NumericUpDown Grid.Row="5" Grid.Column="1" Value="{Binding BrentMaxIteration, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}"/>
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="Brent Max Iteration"/>
+            <nud:NumericUpDown Grid.Row="5" Grid.Column="1" Value="{Binding BrentMaxIteration, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}" StringFormat="F0"/>
 
-        <TextBlock Grid.Row="6" Grid.Column="0" Text="Remez Tolerance"/>
-        <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding RemezTolerance, Mode=TwoWay}" />
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="Remez Tolerance"/>
+            <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding RemezTolerance, Mode=TwoWay}" />
 
-        <TextBlock Grid.Row="7" Grid.Column="0" Text="Remez Max Iteration"/>
-        <nud:NumericUpDown Grid.Row="7" Grid.Column="1" Value="{Binding RemezMaxIteration, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}"/>
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="Remez Max Iteration"/>
+            <nud:NumericUpDown Grid.Row="7" Grid.Column="1" Value="{Binding RemezMaxIteration, Mode=TwoWay}" Minimum="{Binding Min}" Maximum="{Binding Max}" StringFormat="F0"/>
 
-        <TextBlock Grid.Row="8" Grid.ColumnSpan="2" Text="{Binding ResultMessage}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <Button Grid.ColumnSpan="2" Grid.Row="9" Content="Send" Command="{Binding SendCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            <TextBlock Grid.Row="8" Grid.ColumnSpan="2" Text="{Binding ResultMessage}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            <Button Grid.ColumnSpan="2" Grid.Row="9" Content="Send" Command="{Binding SendCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+            <TextBlock Grid.Row="10" Grid.Column="0" Text="Port"/>
+            <nud:NumericUpDown Grid.Row="10" Grid.Column="1" Value="{Binding Port, Mode=TwoWay}" Maximum="{Binding PortMax}" Minimum="{Binding PortMin}" StringFormat="F0"/>
+        </Grid>
+        <Grid Grid.Row="1">
+            <TextBlock Text="{Binding Version, Mode=TwoWay}" HorizontalAlignment="Right"/>
+        </Grid>
     </Grid>
 </Page>
