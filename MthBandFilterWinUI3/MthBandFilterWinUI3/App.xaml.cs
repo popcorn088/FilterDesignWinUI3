@@ -1,9 +1,13 @@
+using CommunityToolkit.Mvvm.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using MthBandFilterWinUI3.Services;
+using MthBandFilterWinUI3.ViewModels;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -36,12 +40,24 @@ namespace MthBandFilterWinUI3
         public static nint WindowHandle =>
             WinRT.Interop.WindowNative.GetWindowHandle(Window);
 
+        readonly ServiceCollection serviceCollection;
+
         /// <summary>
         /// Initializes the singleton application object.
         /// </summary>
         public App()
         {
             InitializeComponent();
+            serviceCollection = new ServiceCollection();
+            serviceCollection.AddSingleton<IMessageDialogService, MessageDialogService>();
+            serviceCollection.AddTransient<MainPageViewModel>();
+            Ioc.Default.ConfigureServices(serviceCollection.BuildServiceProvider());
+            UnhandledException += AppUnhandledException;
+        }
+
+        private void AppUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
+        {
+
         }
 
         /// <summary>

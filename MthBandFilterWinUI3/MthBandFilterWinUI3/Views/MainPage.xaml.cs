@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.UI.Xaml.Controls;
 using MthBandFilterWinUI3.ViewModels;
 
@@ -11,11 +12,11 @@ namespace MthBandFilterWinUI3
     /// </summary>
     public sealed partial class MainPage : Page
     {
-        public MainPageViewModel ViewModel { get; } = new();
-
+        MainPageViewModel ViewModel { get; }
         public MainPage()
         {
             InitializeComponent();
+            ViewModel = Ioc.Default.GetRequiredService<MainPageViewModel>();
             DataContext = ViewModel;
         }
     }
