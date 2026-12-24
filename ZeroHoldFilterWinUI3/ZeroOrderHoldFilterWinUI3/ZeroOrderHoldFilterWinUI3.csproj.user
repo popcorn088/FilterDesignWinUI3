@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Source>C:\Users\popcorn\Desktop\WavlabFilter.png</Source>
+    <SmallTileSource>C:\Users\popcorn\Desktop\WavlabFilter.png</SmallTileSource>
+    <MediumTileSource>C:\Users\popcorn\Desktop\WavlabFilter.png</MediumTileSource>
+    <WideTileSource>C:\Users\popcorn\Desktop\WavlabFilter.png</WideTileSource>
+    <LargeTileSource>C:\Users\popcorn\Desktop\WavlabFilter.png</LargeTileSource>
+    <AppIconSource>C:\Users\popcorn\Desktop\WavlabFilter.png</AppIconSource>
+    <SplashScreenSource>C:\Users\popcorn\Desktop\WavlabFilter.png</SplashScreenSource>
+    <PackageLogoSource>C:\Users\popcorn\Desktop\WavlabFilter.png</PackageLogoSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="App.xaml">
+      <SubType>Designer</SubType>
+    </None>
+    <None Update="MainWindow.xaml">
+      <SubType>Designer</SubType>
+    </None>
+    <None Update="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+</Project>
