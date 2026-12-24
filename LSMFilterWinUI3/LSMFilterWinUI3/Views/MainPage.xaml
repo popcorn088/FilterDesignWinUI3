@@ -21,10 +21,12 @@
         </Grid.RowDefinitions>
         <Grid Grid.Row="0">
             <Grid.RowDefinitions>
-                <RowDefinition Height="25*"/>
-                <RowDefinition Height="25*"/>
-                <RowDefinition Height="25*"/>
-                <RowDefinition Height="25*"/>
+                <RowDefinition Height="30*"/>
+                <RowDefinition Height="30*"/>
+                <RowDefinition Height="30*"/>
+                <RowDefinition Height="30*"/>
+                <RowDefinition Height="30*"/>
+                <RowDefinition Height="30*"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="100*"/>
@@ -32,13 +34,21 @@
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Row="0" Grid.Column="0" Text="通過域端周波数" VerticalAlignment="Center"/>
             <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Fp, Mode=TwoWay}" VerticalAlignment="Center"/>
+
             <TextBlock Grid.Row="1" Grid.Column="0" Text="阻止域端周波数" VerticalAlignment="Center"/>
             <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Fs, Mode=TwoWay}" VerticalAlignment="Center"/>
+            
             <TextBlock Grid.Row="2" Grid.Column="0" Text="遅延" VerticalAlignment="Center"/>
-            <nud:NumericUpDown Grid.Row="2" Grid.Column="1" Value="{x:Bind viewModel.Delay, Mode=TwoWay}" Minimum="{Binding Mininum}" Maximum="{Binding Maximum}"/>
+            <nud:NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding Delay, Mode=TwoWay}" Minimum="{Binding Mininum}" Maximum="{Binding Maximum}" StringFormat="F0"/>
+            
             <TextBlock Grid.Row="3" Grid.Column="0" Text="フィルタ長" VerticalAlignment="Center"/>
-            <nud:NumericUpDown Grid.Row="3" Grid.Column="1" Value="{x:Bind viewModel.Length, Mode=TwoWay}" Minimum="{Binding Mininum}" Maximum="{Binding Maximum}"/>
+            <nud:NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding Length, Mode=TwoWay}" Minimum="{Binding Mininum}" Maximum="{Binding Maximum}" StringFormat="F0"/>
+            
+            <Button Grid.ColumnSpan="2" Grid.Row="4" Content="Send" Command="{Binding SendCommand}" HorizontalAlignment="Stretch"/>
+
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="Port" VerticalAlignment="Center"/>
+            <nud:NumericUpDown Grid.Row="5" Grid.Column="1" Value="{Binding Port, Mode=TwoWay}" Minimum="{Binding PortMin}" Maximum="{Binding PortMax}" StringFormat="F0"/>
         </Grid>
-        <Button Grid.Row="1" Content="Send" Command="{Binding SendCommand}" HorizontalAlignment="Stretch"/>
+        <TextBlock Grid.Row="1" Text="{Binding Version}" HorizontalAlignment="Right"/>
     </Grid>
 </Page>
