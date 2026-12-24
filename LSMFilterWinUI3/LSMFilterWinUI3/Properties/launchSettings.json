@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "LSMFilterWinUI3 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "LSMFilterWinUI3 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
